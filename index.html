@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COA Odontologia Amparo | Dra. Nalielle e Dr. Valdir</title>
+<meta name="description" content="COA Odontologia em Amparo-SP: 10 especialidades em um só lugar. Implantes, estética, ortodontia e muito mais. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121a2b;
+    --teal:#1d2b45;
+    --teal-2:#2c3d5e;
+    --sand:#f6f1ea;
+    --sand-2:#ece3d6;
+    --gold:#b8925a;
+    --muted:#5b6b70;
+    --white:#fff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,42,51,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,92%);margin-inline:auto}
+  .eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:48px}
+  .section-head h2{font-size:clamp(1.9rem,3.5vw,2.6rem);margin:.4rem 0 .8rem}
+  .section-head p{color:var(--muted)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:var(--white);box-shadow:0 8px 20px rgba(29,43,69,.25)}
+  .btn-primary:hover{background:var(--teal-2)}
+  .btn-ghost{border:1.5px solid var(--teal);color:var(--teal)}
+  .btn svg{width:20px;height:20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,42,51,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:.7rem}
+  .logo-mark{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:1.05rem;letter-spacing:.02em}
+  .logo-text strong{display:block;font-family:Fraunces,serif;font-size:1.15rem;line-height:1}
+  .logo-text span{font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .menu{display:flex;gap:2rem;font-size:.93rem;font-weight:500}
+  .menu a{color:var(--muted);transition:color .2s}
+  .menu a:hover{color:var(--teal)}
+  .nav .btn{padding:.7rem 1.2rem}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+  .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--sand) 0%,#fff 100%);padding:80px 0 100px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4rem);margin:1rem 0 1.2rem}
+  .hero h1 em{font-style:italic;color:var(--teal)}
+  .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:520px;margin-bottom:2rem}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--sand-2)}
+  .hero-stats strong{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--teal)}
+  .hero-stats span{font-size:.85rem;color:var(--muted)}
+  .hero-visual{position:relative;aspect-ratio:480/570;border-radius:28px;background:
+      radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 50%),
+      linear-gradient(160deg,var(--teal-2),var(--teal) 60%,var(--ink));
+    box-shadow:var(--shadow);display:grid;place-items:center}
+  .hero-visual svg{width:46%;opacity:.95}
+  .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .hero-visual .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+  .hero-visual .ph-img{top:auto;bottom:0;height:auto}
+  .doctor .ph-img.nalielle{inset:auto;top:0;left:-141.7%;width:266.7%;height:auto;margin-top:-83.3%}
+  .doctor .ph-img.valdir{inset:auto;top:0;left:0;width:100%;height:auto;margin-top:-11%}
+  .hero-badge{z-index:2;position:absolute;left:-28px;bottom:48px;background:#fff;border-radius:14px;padding:1rem 1.2rem;box-shadow:var(--shadow);display:flex;gap:.8rem;align-items:center;max-width:250px}
+  .hero-badge .dot{flex:none;width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--gold)}
+  .hero-badge strong{display:block;font-size:.95rem}
+  .hero-badge span{font-size:.8rem;color:var(--muted)}
+
+  /* Sobre */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-text p{color:var(--muted);margin-bottom:1rem}
+  .checklist{list-style:none;margin-top:1.6rem;display:grid;gap:.8rem}
+  .checklist li{display:flex;gap:.8rem;align-items:flex-start;font-weight:500}
+  .checklist li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+  .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .about-card{background:var(--sand);border-radius:var(--radius);padding:28px}
+  .about-card:nth-child(2){transform:translateY(32px);background:var(--teal);color:#fff}
+  .about-card:nth-child(2) p{color:rgba(255,255,255,.8)}
+  .about-card:nth-child(3){transform:translateY(0)}
+  .about-card:nth-child(4){transform:translateY(32px)}
+  .about-card h3{font-size:1.2rem;margin:.8rem 0 .4rem}
+  .about-card p{font-size:.9rem;color:var(--muted)}
+  .about-card .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.6);display:grid;place-items:center}
+  .about-card:nth-child(2) .ic{background:rgba(255,255,255,.15)}
+  .about-card .ic svg{width:22px;height:22px}
+
+  /* Especialidades */
+  #especialidades{background:var(--sand)}
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .spec{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid transparent;transition:border-color .25s,transform .25s,box-shadow .25s}
+  .spec:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:var(--shadow)}
+  .spec .num{font-family:Fraunces,serif;color:var(--gold);font-size:.95rem}
+  .spec h3{font-size:1.2rem;margin:.5rem 0 .5rem}
+  .spec p{font-size:.92rem;color:var(--muted)}
+
+  /* Equipe */
+  .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .doctor{display:grid;grid-template-columns:200px 1fr;gap:28px;background:var(--sand);border-radius:var(--radius);padding:28px;align-items:center}
+  .doctor .photo{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,var(--teal-2),var(--ink));display:grid;place-items:center;color:rgba(255,255,255,.85);font-family:Fraunces,serif;font-size:3rem}
+  .doctor h3{font-size:1.5rem}
+  .doctor .role{color:var(--gold);font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin:.3rem 0 .9rem}
+  .doctor p{color:var(--muted);font-size:.95rem}
+  .doctor .ig{display:inline-flex;gap:.4rem;align-items:center;margin-top:1rem;color:var(--teal);font-weight:600;font-size:.9rem}
+
+  /* Como funciona */
+  #processo{background:var(--ink);color:#fff}
+  #processo .section-head p{color:rgba(255,255,255,.7)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+  .step{border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
+  .step::before{counter-increment:step;content:"0" counter(step);font-family:Fraunces,serif;font-size:2.4rem;color:var(--gold)}
+  .step h3{font-size:1.15rem;margin:.6rem 0 .4rem}
+  .step p{color:rgba(255,255,255,.7);font-size:.92rem}
+
+  .bell{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;margin-top:64px;padding-top:48px;border-top:1px solid rgba(255,255,255,.12)}
+  .bell img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius)}
+  .bell h3{font-size:1.8rem;margin:.4rem 0 .8rem}
+  .bell p{color:rgba(255,255,255,.75);max-width:520px}
+  @media (max-width:600px){.bell{grid-template-columns:1fr}.bell img{max-width:260px}}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  details{border-bottom:1px solid var(--sand-2);padding:1.3rem 0}
+  summary{cursor:pointer;list-style:none;font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal);transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:.8rem}
+
+  /* Contato */
+  #contato{background:var(--sand)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:stretch}
+  .contact-card{background:#fff;border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
+  .contact-item{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--sand-2)}
+  .contact-item:last-of-type{border-bottom:0}
+  .contact-item .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sand);display:grid;place-items:center;color:var(--teal)}
+  .contact-item .ic svg{width:20px;height:20px}
+  .contact-item small{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+  .contact-item strong{font-weight:600}
+  .contact-card .btn{width:100%;justify-content:center;margin-top:1.4rem}
+  .map{border-radius:var(--radius);overflow:hidden;min-height:420px;box-shadow:var(--shadow)}
+  .map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+  /* Footer */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:48px 0 32px;font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+  footer .logo-text strong{color:#fff}
+  footer .logo-text span{color:rgba(255,255,255,.5)}
+  .foot-legal{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem}
+
+  /* WhatsApp flutuante */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.4);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* Responsivo */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.faq-grid,.contact-grid,.team-grid{grid-template-columns:1fr}
+    .hero-visual{max-width:420px;margin-inline:auto;width:100%}
+    .hero-badge{left:0}
+    .steps{grid-template-columns:1fr 1fr}
+    .menu,.nav>.btn{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#fff;padding:1.5rem 4%;gap:1.2rem;border-bottom:1px solid var(--sand-2)}
+  }
+  @media (max-width:600px){
+    section{padding:72px 0}
+    .doctor{grid-template-columns:1fr}
+    .doctor .photo{max-width:220px}
+    .steps{grid-template-columns:1fr}
+    .about-card:nth-child(n){transform:none}
+    .hero-stats{gap:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="COA Odontologia Amparo">
+      <div class="logo-mark">COA</div>
+      <div class="logo-text"><strong>COA Odontologia</strong><span>Amparo · SP</span></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#sobre">A clínica</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/5519998981911?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar consulta</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Centro Odontológico Amparo</span>
+        <h1>O seu caso resolvido <em>aqui</em>, sem precisar sair de Amparo.</h1>
+        <p class="lead">10 especialidades odontológicas reunidas em um só lugar, com a Dra. Nalielle e o Dr. Valdir cuidando do seu sorriso do diagnóstico ao resultado final.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://wa.me/5519998981911?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            Agende pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#especialidades">Ver especialidades</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10</strong><span>especialidades</span></div>
+          <div><strong>2020</strong><span>cuidando de Amparo</span></div>
+          <div><strong>1</strong><span>endereço para tudo</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="clip"><img class="ph-img" src="fotos/equipe.jpg" alt="Dr. Valdir e Dra. Nalielle, da COA Odontologia Amparo" onerror="this.remove()"></div>
+        <svg viewBox="0 0 100 110" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 18c-8-8-22-10-31-3-10 8-8 24-4 36 3 9 4 18 5 28 1 9 4 20 10 20 7 0 7-14 9-22 1-5 4-9 11-9s10 4 11 9c2 8 2 22 9 22 6 0 9-11 10-20 1-10 2-19 5-28 4-12 6-28-4-36-9-7-23-5-31 3z"/>
+          <path d="M34 30c4-2 9-2 13 1" opacity=".6"/>
+        </svg>
+        <div class="hero-badge">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.7-5.7 4.9 1.7 7.3L12 18l-6.5 3.8 1.7-7.3L1.5 9.6 9 8.9z"/></svg></div>
+          <div><strong>Atendimento completo</strong><span>Diagnóstico, tratamento e acompanhamento</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">A clínica</span>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.6rem);margin:.4rem 0 1.2rem">Tudo o que o seu sorriso precisa, sob o mesmo teto.</h2>
+        <p>A COA, Centro Odontológico Amparo, nasceu para que você não precise rodar a região atrás de especialistas. Aqui, cada etapa do seu tratamento é planejada em conjunto e realizada por quem entende do assunto.</p>
+        <p>Do check-up de rotina aos casos mais complexos de reabilitação com implantes, nosso compromisso é oferecer um atendimento humano, transparente e com resultados que duram.</p>
+        <ul class="checklist">
+          <li>Planejamento integrado entre as especialidades</li>
+          <li>Explicação clara de cada etapa e das opções de tratamento</li>
+          <li>Localização central em Amparo</li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <div class="about-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b45" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Pontualidade</h3><p>Respeitamos o seu tempo com agenda organizada.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+          <h3>Acolhimento</h3><p>Atendimento atencioso para quem tem medo de dentista.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b45" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Biossegurança</h3><p>Protocolos rigorosos de esterilização.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b45" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+          <h3>Planejamento</h3><p>Um plano de tratamento sob medida para você.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Especialidades</span>
+        <h2>10 especialidades, um só lugar.</h2>
+        <p>Conheça as áreas em que atuamos. Na avaliação, indicamos o melhor caminho para o seu caso.</p>
+      </div>
+      <div class="spec-grid">
+        <article class="spec reveal"><span class="num">01</span><h3>Implantodontia</h3><p>Reposição de dentes perdidos com implantes, devolvendo função e confiança ao sorriso.</p></article>
+        <article class="spec reveal"><span class="num">02</span><h3>Estética dental</h3><p>Lentes de contato, facetas e restaurações estéticas para um sorriso natural e harmônico.</p></article>
+        <article class="spec reveal"><span class="num">03</span><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores para corrigir a posição dos dentes e a mordida.</p></article>
+        <article class="spec reveal"><span class="num">04</span><h3>Endodontia</h3><p>Tratamento de canal com técnicas modernas para salvar o dente natural.</p></article>
+        <article class="spec reveal"><span class="num">05</span><h3>Periodontia</h3><p>Cuidado com a gengiva e com as estruturas que sustentam os dentes.</p></article>
+        <article class="spec reveal"><span class="num">06</span><h3>Prótese dentária</h3><p>Coroas, pontes e próteses fixas ou removíveis feitas sob medida.</p></article>
+        <article class="spec reveal"><span class="num">07</span><h3>Clareamento</h3><p>Dentes mais brancos com segurança, em consultório ou caseiro supervisionado.</p></article>
+        <article class="spec reveal"><span class="num">08</span><h3>Odontopediatria</h3><p>Atendimento lúdico e cuidadoso para a saúde bucal das crianças.</p></article>
+        <article class="spec reveal"><span class="num">09</span><h3>Cirurgia oral</h3><p>Extrações, incluindo sisos, e pequenas cirurgias com conforto e segurança.</p></article>
+        <article class="spec reveal"><span class="num">10</span><h3>Harmonização orofacial</h3><p>Procedimentos que equilibram a estética da face e valorizam o sorriso.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section id="equipe">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quem cuida de você</span>
+        <h2>Nossa equipe</h2>
+        <p>Profissionais dedicados a entregar um tratamento completo, com atenção a cada detalhe.</p>
+      </div>
+      <div class="team-grid">
+        <div class="doctor reveal">
+          <div class="photo">N<img class="ph-img nalielle" src="fotos/equipe.jpg" alt="Dra. Nalielle L. S. Gonçalves" onerror="this.remove()"></div>
+          <div>
+            <h3>Dra. Nalielle L. S. Gonçalves</h3>
+            <div class="role">Cirurgiã-dentista · Responsável técnica</div>
+            <p>À frente da COA, a Dra. Nalielle coordena o planejamento dos tratamentos e garante que cada paciente receba um atendimento integrado entre as especialidades.</p>
+            <p style="margin-top:.6rem;font-size:.85rem">CRO-SP 135704</p>
+          </div>
+        </div>
+        <div class="doctor reveal">
+          <div class="photo">V<img class="ph-img valdir" src="fotos/valdir.jpg" alt="Dr. Valdir Júnior" onerror="this.remove()"></div>
+          <div>
+            <h3>Dr. Valdir Júnior</h3>
+            <div class="role">Implantes e estética</div>
+            <p>Dedicado à implantodontia e à odontologia estética, o Dr. Valdir trabalha para devolver função, conforto e beleza ao sorriso dos pacientes de Amparo e região.</p>
+            <a class="ig" href="https://www.instagram.com/drvaldirjr/" target="_blank" rel="noopener">@drvaldirjr →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do primeiro contato ao novo sorriso</h2>
+        <p>Um caminho simples e transparente, para você saber exatamente o que esperar.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Contato</h3><p>Fale com a gente pelo WhatsApp e escolha o melhor horário.</p></div>
+        <div class="step reveal"><h3>Avaliação</h3><p>Exame completo e conversa sobre suas queixas e expectativas.</p></div>
+        <div class="step reveal"><h3>Planejamento</h3><p>Apresentamos o plano de tratamento, as etapas e os valores.</p></div>
+        <div class="step reveal"><h3>Tratamento</h3><p>Execução com acompanhamento próximo até o resultado final.</p></div>
+      </div>
+      <div class="bell reveal">
+        <img src="fotos/sino.jpg" alt="O sino da COA Odontologia, tocado ao fim de cada tratamento" onerror="this.parentNode.remove()">
+        <div>
+          <span class="eyebrow">Uma tradição nossa</span>
+          <h3>Toque o sino.</h3>
+          <p>Na COA, cada tratamento concluído é celebrado com o toque do sino. Ele simboliza a superação de uma etapa, a confiança recuperada e a alegria de voltar a sorrir. Sua conquista merece ser celebrada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head reveal">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas que sempre recebemos</h2>
+        <p>Não encontrou sua dúvida? Chame no WhatsApp que respondemos.</p>
+      </div>
+      <div class="reveal">
+        <details open><summary>Como faço para agendar uma consulta?</summary><p>É só clicar em qualquer botão de WhatsApp deste site. Nossa equipe responde e encontra o melhor horário para você.</p></details>
+        <details><summary>Preciso ir a outro consultório para fazer o tratamento completo?</summary><p>Não. Com 10 especialidades na mesma clínica, a maioria dos casos é resolvida aqui, do diagnóstico à finalização.</p></details>
+        <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Consulte nossa equipe pelo WhatsApp para conhecer as formas de pagamento e as condições disponíveis para o seu tratamento.</p></details>
+        <details><summary>Atendem crianças?</summary><p>Sim. Contamos com odontopediatria para cuidar da saúde bucal dos pequenos desde cedo.</p></details>
+        <details><summary>Tenho medo de dentista. Vocês podem me ajudar?</summary><p>Com certeza. Explicamos cada procedimento com calma e respeitamos o seu ritmo para que você se sinta seguro durante todo o tratamento.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Contato</span>
+        <h2>Venha nos visitar</h2>
+        <p>Estamos no centro de Amparo. Agende sua avaliação.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><small>Endereço</small><strong>Rua Treze de Maio, 295 – Centro</strong><br>Amparo – SP, 13900-005</div>
+          </div>
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div><small>WhatsApp</small><strong>(19) 99898-1911</strong></div>
+          </div>
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><small>Horário</small><strong>Segunda a sexta</strong><br>Consulte horários pelo WhatsApp</div>
+          </div>
+          <div class="contact-item">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></div>
+            <div><small>Instagram</small><a href="https://www.instagram.com/coaodontologiaamparo/" target="_blank" rel="noopener"><strong>@coaodontologiaamparo</strong></a></div>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/5519998981911?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+        </div>
+        <div class="map reveal">
+          <iframe title="Mapa da COA Odontologia Amparo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Rua+Treze+de+Maio,+295,+Centro,+Amparo+-+SP,+13900-005&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logo">
+        <div class="logo-mark">COA</div>
+        <div class="logo-text"><strong>COA Odontologia</strong><span>Centro Odontológico Amparo</span></div>
+      </div>
+      <nav class="menu" style="display:flex;flex-wrap:wrap;gap:1.4rem">
+        <a href="#sobre" style="color:rgba(255,255,255,.7)">A clínica</a>
+        <a href="#especialidades" style="color:rgba(255,255,255,.7)">Especialidades</a>
+        <a href="#equipe" style="color:rgba(255,255,255,.7)">Equipe</a>
+        <a href="#contato" style="color:rgba(255,255,255,.7)">Contato</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <span>Responsável técnica: Dra. Nalielle L. S. Gonçalves · CRO-SP 135704</span>
+      <span>© <span id="ano"></span> COA Odontologia Amparo</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5519998981911?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
