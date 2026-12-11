@@ -1,0 +1,25 @@
+Fotos de antes e depois das especialidades
+==========================================
+
+Coloque aqui as fotos com este padrão de nome:
+
+  <especialidade>-<caso>-antes.jpg
+  <especialidade>-<caso>-depois.jpg
+
+Especialidades: implantes, estetica, ortodontia, endodontia, periodontia,
+protese, clareamento, odontopediatria, cirurgia, harmonizacao
+
+Casos: 1 a 4 (devem ser em sequência: 1, depois 2...)
+
+Exemplo:
+  implantes-1-antes.jpg
+  implantes-1-depois.jpg
+  estetica-1-antes.jpg
+  estetica-1-depois.jpg
+  estetica-2-antes.jpg
+  estetica-2-depois.jpg
+
+Dicas:
+- Use fotos no formato horizontal (paisagem), com o mesmo enquadramento no antes e no depois.
+- Só publique casos reais com autorização por escrito do paciente (Resolução CFO 196/2019).
+- Enquanto uma especialidade não tiver fotos, o site mostra "Casos reais em breve".

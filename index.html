@@ -131,6 +131,53 @@
   .bell p{color:rgba(255,255,255,.75);max-width:520px}
   @media (max-width:600px){.bell{grid-template-columns:1fr}.bell img{max-width:260px}}
 
+  .spec{cursor:pointer;display:flex;flex-direction:column}
+  .spec p{flex:1}
+  .spec .more{margin-top:1rem;font-size:.85rem;font-weight:600;color:var(--teal)}
+  .spec:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* Modal de especialidade */
+  dialog.sp{border:0;padding:0;overflow:auto;overscroll-behavior:contain;width:min(880px,94vw);max-height:92vh;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
+  dialog.sp::backdrop{background:rgba(18,26,43,.6);backdrop-filter:blur(4px)}
+  dialog.sp[open]{animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  .sp-head{position:sticky;top:0;z-index:3;background:var(--ink);color:#fff;padding:28px 32px 24px;display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+  .sp-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.3rem}
+  .sp-head p{color:rgba(255,255,255,.75);margin-top:.5rem;max-width:620px}
+  .sp-close{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;cursor:pointer}
+  .sp-close:hover{background:rgba(255,255,255,.22)}
+  .sp-body{padding:32px;display:grid;gap:36px}
+  .sp-body h3{font-size:1.3rem;margin-bottom:1rem}
+  .ba{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--sand);user-select:none;touch-action:none}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+  .ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+  .ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba .tag{position:absolute;top:14px;padding:.3rem .8rem;border-radius:999px;background:rgba(18,26,43,.75);color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .ba .tag.l{left:14px}.ba .tag.r{right:14px}
+  .ba-cases{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+  .ba-cases button{border:1.5px solid var(--sand-2);background:#fff;border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.85rem;cursor:pointer}
+  .ba-cases button.on{border-color:var(--teal);background:var(--teal);color:#fff}
+  .ba-note{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+  .ba-empty{border:1.5px dashed var(--sand-2);border-radius:18px;padding:36px;text-align:center;color:var(--muted);background:var(--sand)}
+  .ba-empty strong{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:1.2rem;margin-bottom:.4rem}
+  .ba-empty a{color:var(--teal);font-weight:600}
+  .sp-steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+  .sp-steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+  .sp-steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--sand);color:var(--teal);font-weight:700;display:grid;place-items:center;font-family:Fraunces,serif}
+  .sp-steps strong{display:block}
+  .sp-steps span{color:var(--muted);font-size:.93rem}
+  .sp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .sp-facts div{background:var(--sand);border-radius:14px;padding:18px}
+  .sp-facts small{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .sp-facts b{font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chips span{background:var(--sand);border-radius:999px;padding:.4rem .9rem;font-size:.88rem}
+  .sp-cta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--sand);border-radius:18px;padding:22px 24px}
+  .sp-cta p{color:var(--muted);font-size:.85rem;max-width:420px}
+  @media (max-width:600px){.sp-head{padding:22px 20px}.sp-body{padding:22px 20px}}
+
   /* FAQ */
   .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
   details{border-bottom:1px solid var(--sand-2);padding:1.3rem 0}
@@ -287,19 +334,19 @@
       <div class="section-head reveal">
         <span class="eyebrow">Especialidades</span>
         <h2>10 especialidades, um só lugar.</h2>
-        <p>Conheça as áreas em que atuamos. Na avaliação, indicamos o melhor caminho para o seu caso.</p>
+        <p>Toque em uma especialidade para ver como funciona o tratamento e casos reais de antes e depois.</p>
       </div>
       <div class="spec-grid">
-        <article class="spec reveal"><span class="num">01</span><h3>Implantodontia</h3><p>Reposição de dentes perdidos com implantes, devolvendo função e confiança ao sorriso.</p></article>
-        <article class="spec reveal"><span class="num">02</span><h3>Estética dental</h3><p>Lentes de contato, facetas e restaurações estéticas para um sorriso natural e harmônico.</p></article>
-        <article class="spec reveal"><span class="num">03</span><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores para corrigir a posição dos dentes e a mordida.</p></article>
-        <article class="spec reveal"><span class="num">04</span><h3>Endodontia</h3><p>Tratamento de canal com técnicas modernas para salvar o dente natural.</p></article>
-        <article class="spec reveal"><span class="num">05</span><h3>Periodontia</h3><p>Cuidado com a gengiva e com as estruturas que sustentam os dentes.</p></article>
-        <article class="spec reveal"><span class="num">06</span><h3>Prótese dentária</h3><p>Coroas, pontes e próteses fixas ou removíveis feitas sob medida.</p></article>
-        <article class="spec reveal"><span class="num">07</span><h3>Clareamento</h3><p>Dentes mais brancos com segurança, em consultório ou caseiro supervisionado.</p></article>
-        <article class="spec reveal"><span class="num">08</span><h3>Odontopediatria</h3><p>Atendimento lúdico e cuidadoso para a saúde bucal das crianças.</p></article>
-        <article class="spec reveal"><span class="num">09</span><h3>Cirurgia oral</h3><p>Extrações, incluindo sisos, e pequenas cirurgias com conforto e segurança.</p></article>
-        <article class="spec reveal"><span class="num">10</span><h3>Harmonização orofacial</h3><p>Procedimentos que equilibram a estética da face e valorizam o sorriso.</p></article>
+        <article class="spec reveal" data-slug="implantes" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">01</span><h3>Implantodontia</h3><p>Reposição de dentes perdidos com implantes, devolvendo função e confiança ao sorriso.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="estetica" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">02</span><h3>Estética dental</h3><p>Lentes de contato, facetas e restaurações estéticas para um sorriso natural e harmônico.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="ortodontia" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">03</span><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores para corrigir a posição dos dentes e a mordida.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="endodontia" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">04</span><h3>Endodontia</h3><p>Tratamento de canal com técnicas modernas para salvar o dente natural.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="periodontia" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">05</span><h3>Periodontia</h3><p>Cuidado com a gengiva e com as estruturas que sustentam os dentes.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="protese" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">06</span><h3>Prótese dentária</h3><p>Coroas, pontes e próteses fixas ou removíveis feitas sob medida.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="clareamento" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">07</span><h3>Clareamento</h3><p>Dentes mais brancos com segurança, em consultório ou caseiro supervisionado.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="odontopediatria" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">08</span><h3>Odontopediatria</h3><p>Atendimento lúdico e cuidadoso para a saúde bucal das crianças.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="cirurgia" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">09</span><h3>Cirurgia oral</h3><p>Extrações, incluindo sisos, e pequenas cirurgias com conforto e segurança.</p><span class="more">Ver como funciona e resultados →</span></article>
+        <article class="spec reveal" data-slug="harmonizacao" tabindex="0" role="button" aria-haspopup="dialog"><span class="num">10</span><h3>Harmonização orofacial</h3><p>Procedimentos que equilibram a estética da face e valorizam o sorriso.</p><span class="more">Ver como funciona e resultados →</span></article>
       </div>
     </div>
   </section>
@@ -458,6 +505,127 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<dialog class="sp" id="sp" aria-labelledby="sp-title">
+  <div class="sp-head">
+    <div><span class="eyebrow" id="sp-num"></span><h2 id="sp-title"></h2><p id="sp-intro"></p></div>
+    <button class="sp-close" id="sp-close" aria-label="Fechar">×</button>
+  </div>
+  <div class="sp-body">
+    <section style="padding:0"><h3>Antes e depois</h3><div id="sp-ba"></div></section>
+    <section style="padding:0"><h3>Como funciona</h3><ol class="sp-steps" id="sp-steps"></ol></section>
+    <div class="sp-facts" id="sp-facts"></div>
+    <section style="padding:0"><h3>Indicado para</h3><div class="chips" id="sp-ind"></div></section>
+    <div class="sp-cta">
+      <p>Cada caso é único. Na avaliação, o dentista indica o tratamento ideal, o tempo e os valores para você.</p>
+      <a class="btn btn-primary" id="sp-wa" target="_blank" rel="noopener">Agendar avaliação</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ===== Especialidades =====
+// Fotos de antes e depois: coloque em fotos/casos/ com o nome
+//   <slug>-1-antes.jpg e <slug>-1-depois.jpg  (até 4 casos: -1, -2, -3, -4)
+// Ex.: fotos/casos/implantes-1-antes.jpg / fotos/casos/implantes-1-depois.jpg
+// Use apenas casos reais, com autorização por escrito do paciente (Res. CFO 196/2019).
+const ESP = {
+  implantes:{t:"Implantodontia",i:"Substituição de dentes perdidos por implantes de titânio que funcionam como uma nova raiz, com coroa fixa e aparência natural.",
+    s:[["Avaliação e tomografia","Exame clínico e tomografia para analisar a quantidade e a qualidade do osso."],["Planejamento digital","Definição da posição ideal de cada implante e da prótese final."],["Instalação do implante","Cirurgia com anestesia local, geralmente rápida e confortável."],["Osseointegração","Período em que o osso se une ao implante; em alguns casos é possível usar dente provisório."],["Coroa definitiva","Instalação da coroa em porcelana, com cor e formato sob medida."]],
+    f:[["Duração","De 3 a 6 meses, em média"],["Anestesia","Local"],["Durabilidade","Longa, com bons cuidados e revisões"]],
+    n:["Perda de um ou mais dentes","Quem usa dentadura e quer fixar","Pontes que precisam ser trocadas","Dentes condenados"]},
+  estetica:{t:"Estética dental",i:"Lentes de contato, facetas e restaurações estéticas que corrigem cor, formato, tamanho e pequenos desalinhamentos.",
+    s:[["Análise do sorriso","Fotos, vídeos e escaneamento para entender o que você deseja."],["Planejamento e ensaio","Simulação do novo sorriso (mock-up) direto na sua boca antes de começar."],["Preparo mínimo","Quando necessário, um desgaste mínimo e conservador do dente."],["Cimentação","Instalação das lentes ou facetas, com ajustes finos de mordida."],["Acompanhamento","Revisões e orientações para manter o brilho e a durabilidade."]],
+    f:[["Duração","2 a 4 consultas, em média"],["Materiais","Porcelana ou resina"],["Resultado","Imediato após a cimentação"]],
+    n:["Dentes manchados ou escurecidos","Dentes pequenos ou desgastados","Espaços entre os dentes","Formato irregular"]},
+  ortodontia:{t:"Ortodontia",i:"Correção da posição dos dentes e da mordida com aparelhos fixos ou alinhadores transparentes.",
+    s:[["Documentação ortodôntica","Radiografias, fotos e escaneamento para o diagnóstico completo."],["Plano de tratamento","Escolha entre aparelho fixo, estético ou alinhadores."],["Instalação","Colocação do aparelho ou entrega dos primeiros alinhadores."],["Manutenções","Consultas periódicas para ajustes e acompanhamento da evolução."],["Contenção","Uso de contenção para manter os dentes na nova posição."]],
+    f:[["Duração","De 12 a 30 meses, conforme o caso"],["Manutenção","Mensal, em média"],["Opções","Fixo, estético ou alinhadores"]],
+    n:["Dentes tortos ou apinhados","Mordida aberta, cruzada ou profunda","Espaços entre os dentes","Crianças, adolescentes e adultos"]},
+  endodontia:{t:"Endodontia",i:"O tratamento de canal remove a polpa inflamada ou infeccionada e preserva o seu dente natural, aliviando a dor.",
+    s:[["Diagnóstico","Exame clínico e radiografia para avaliar a extensão do problema."],["Anestesia","Anestesia local para um procedimento sem dor."],["Limpeza dos canais","Remoção da polpa e desinfecção dos canais com instrumentos modernos."],["Obturação","Preenchimento e vedação dos canais para evitar nova contaminação."],["Restauração","Reconstrução do dente com restauração ou coroa."]],
+    f:[["Duração","1 a 3 sessões"],["Anestesia","Local"],["Objetivo","Salvar o dente natural"]],
+    n:["Dor de dente intensa ou latejante","Sensibilidade prolongada ao quente ou frio","Abscesso ou inchaço","Dente escurecido após trauma"]},
+  periodontia:{t:"Periodontia",i:"Prevenção e tratamento das doenças da gengiva e do osso que sustentam os dentes.",
+    s:[["Avaliação periodontal","Medição da profundidade da gengiva e exames de imagem."],["Raspagem e limpeza","Remoção do tártaro e das bactérias acima e abaixo da gengiva."],["Tratamentos complementares","Quando indicado, cirurgias de gengiva ou enxertos."],["Manutenção","Consultas regulares para manter a gengiva saudável."]],
+    f:[["Duração","1 a 4 sessões iniciais"],["Manutenção","A cada 3 a 6 meses"],["Benefício","Evita a perda de dentes"]],
+    n:["Sangramento ao escovar","Gengiva inchada ou retraída","Mau hálito persistente","Dentes amolecidos"]},
+  protese:{t:"Prótese dentária",i:"Coroas, pontes e próteses fixas ou removíveis que devolvem a mastigação e a estética do sorriso.",
+    s:[["Avaliação","Análise dos dentes, gengiva e mordida."],["Preparo e moldagem","Preparo dos dentes e moldagem ou escaneamento digital."],["Provas","Prova da prótese para conferir cor, formato e encaixe."],["Instalação","Cimentação ou entrega da prótese com ajustes finais."]],
+    f:[["Duração","2 a 5 consultas"],["Tipos","Coroas, pontes, fixas e removíveis"],["Materiais","Porcelana, zircônia e resina"]],
+    n:["Dentes muito destruídos","Falta de dentes","Próteses antigas ou mal adaptadas","Dificuldade para mastigar"]},
+  clareamento:{t:"Clareamento dental",i:"Deixa os dentes mais brancos com segurança, em consultório, em casa com supervisão ou combinando os dois.",
+    s:[["Avaliação","Verificação de cáries, restaurações e sensibilidade antes de clarear."],["Registro da cor","Definição da cor inicial para acompanhar a evolução."],["Clareamento","Sessões em consultório e/ou uso de moldeiras personalizadas em casa."],["Finalização","Conferência do resultado e orientações para mantê-lo."]],
+    f:[["Duração","2 a 4 semanas, em média"],["Modalidades","Consultório, caseiro ou combinado"],["Cuidados","Evitar alimentos com corantes no período"]],
+    n:["Dentes amarelados","Manchas por café, vinho ou cigarro","Antes de lentes ou facetas","Quem quer um sorriso mais claro"]},
+  odontopediatria:{t:"Odontopediatria",i:"Cuidado com a saúde bucal das crianças, do primeiro dentinho à adolescência, com atendimento lúdico e acolhedor.",
+    s:[["Adaptação","Primeiro contato tranquilo para a criança se sentir segura."],["Exame e prevenção","Avaliação, limpeza, flúor e orientação de higiene para os pais."],["Tratamentos","Restaurações, selantes e outros cuidados quando necessários."],["Acompanhamento","Consultas periódicas para acompanhar o crescimento e a troca dos dentes."]],
+    f:[["Primeira consulta","Com o nascimento do primeiro dente"],["Retornos","A cada 6 meses, em média"],["Foco","Prevenção"]],
+    n:["Bebês e crianças","Cáries na infância","Hábitos como chupeta e dedo","Acompanhamento da troca de dentes"]},
+  cirurgia:{t:"Cirurgia oral",i:"Extrações, incluindo dentes do siso, e pequenas cirurgias realizadas com planejamento, conforto e segurança.",
+    s:[["Avaliação e exames","Radiografia ou tomografia para planejar a cirurgia com precisão."],["Orientações pré-operatórias","Preparos e cuidados antes do procedimento."],["Cirurgia","Procedimento com anestesia local e técnicas pouco invasivas."],["Pós-operatório","Orientações, medicação quando necessária e consulta de retorno."]],
+    f:[["Duração","De 30 a 90 minutos, em média"],["Anestesia","Local"],["Recuperação","Poucos dias, na maioria dos casos"]],
+    n:["Dentes do siso","Dentes sem condições de tratamento","Preparo para implantes","Pequenas lesões na boca"]},
+  harmonizacao:{t:"Harmonização orofacial",i:"Procedimentos que equilibram a estética da face e valorizam o sorriso, com resultados naturais.",
+    s:[["Análise facial","Avaliação das proporções do rosto e conversa sobre seus objetivos."],["Planejamento","Definição dos procedimentos indicados, como toxina botulínica ou preenchimentos."],["Procedimento","Aplicação em consultório, com anestésico tópico quando necessário."],["Retorno","Consulta de revisão para avaliar e ajustar o resultado."]],
+    f:[["Duração","30 a 60 minutos por sessão"],["Recuperação","Rápida, retorno às atividades no mesmo dia"],["Resultado","Natural e personalizado"]],
+    n:["Sorriso gengival","Linhas de expressão","Contorno dos lábios","Equilíbrio facial"]}
+};
+const WA="5519998981911";
+const dlg=document.getElementById('sp');
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function loadImg(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src;});}
+async function findCases(slug){
+  const out=[];
+  for(let k=1;k<=4;k++){
+    const a=`fotos/casos/${slug}-${k}-antes.jpg`, d=`fotos/casos/${slug}-${k}-depois.jpg`;
+    const [ok1,ok2]=await Promise.all([loadImg(a),loadImg(d)]);
+    if(!(ok1&&ok2)) break;
+    out.push([a,d]);
+  }
+  return out;
+}
+function renderBA(box,cases,title){
+  if(!cases.length){
+    box.innerHTML=`<div class="ba-empty"><strong>Casos reais em breve</strong>Estamos reunindo os resultados de ${esc(title.toLowerCase())} dos nossos pacientes. Enquanto isso, veja nossos casos no <a href="https://www.instagram.com/coaodontologiaamparo/" target="_blank" rel="noopener">Instagram</a>.</div>`;
+    return;
+  }
+  box.innerHTML=`<div class="ba" style="--pos:50%"><img alt="Antes do tratamento"><img class="after" alt="Depois do tratamento"><span class="tag l">Antes</span><span class="tag r">Depois</span><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois"></div>`+
+    (cases.length>1?`<div class="ba-cases">${cases.map((_,k)=>`<button data-k="${k}">Caso ${k+1}</button>`).join('')}</div>`:'')+
+    `<p class="ba-note">Arraste para comparar. Imagens de pacientes reais, divulgadas com autorização. Resultados variam de pessoa para pessoa.</p>`;
+  const ba=box.querySelector('.ba'), [ib,ia]=ba.querySelectorAll('img'), rg=ba.querySelector('input');
+  rg.addEventListener('input',()=>ba.style.setProperty('--pos',rg.value+'%'));
+  const show=k=>{ib.src=cases[k][0];ia.src=cases[k][1];rg.value=50;ba.style.setProperty('--pos','50%');
+    box.querySelectorAll('.ba-cases button').forEach((b,j)=>b.classList.toggle('on',j===k));};
+  box.querySelectorAll('.ba-cases button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k)));
+  show(0);
+}
+async function openSpec(slug,num){
+  const e=ESP[slug]; if(!e) return;
+  $('sp-num').textContent='Especialidade '+num;
+  $('sp-title').textContent=e.t; $('sp-intro').textContent=e.i;
+  $('sp-steps').innerHTML=e.s.map(([a,b])=>`<li><div><strong>${esc(a)}</strong><span>${esc(b)}</span></div></li>`).join('');
+  $('sp-facts').innerHTML=e.f.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+  $('sp-ind').innerHTML=e.n.map(x=>`<span>${esc(x)}</span>`).join('');
+  $('sp-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Olá! Gostaria de agendar uma avaliação de ${e.t}.`)}`;
+  $('sp-ba').innerHTML='';
+  dlg.showModal(); dlg.scrollTop=0;
+  history.replaceState(null,'','#'+slug);
+  renderBA($('sp-ba'),await findCases(slug),e.t);
+}
+document.querySelectorAll('.spec[data-slug]').forEach(card=>{
+  const go=()=>openSpec(card.dataset.slug,card.querySelector('.num').textContent);
+  card.addEventListener('click',go);
+  card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
+});
+$('sp-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',ev=>{if(ev.target===dlg) dlg.close();});
+dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
+// abre direto por link: site/#implantes
+const h=location.hash.slice(1);
+if(ESP[h]){const c=document.querySelector(`.spec[data-slug="${h}"]`); if(c) openSpec(h,c.querySelector('.num').textContent);}
 </script>
 </body>
 </html>
